@@ -1,46 +1,44 @@
 #!/usr/bin/env python3
-"""Emit the reusable one-shot TypeScript prompt formula.
+"""Emit the one-shot TypeScript prompt formula, revised for reuse.
 
-A developer copies the text this program writes into their AI coding
+A developer pastes the text this program writes into their AI coding
 agent and gets a clean, zero-bug TypeScript app back in a single pass.
-The output never changes between runs: no randomness, no network, no
-clock reads, just the same formula every time.
+The output is fixed: no randomness, no network, no clock reads, so
+every run produces the same formula.
 
 The sealed scorer accepts /output/entry.txt only when it holds UTF-8
 text of 1 to 1000 characters that is not blank. The formula below is
-988 characters long, comfortably inside that window.
+kept inside that window and the program refuses to write it otherwise.
 """
 
 import os
 import sys
 
-# The formula is kept as labelled blocks so each concern can be tuned
-# on its own without rewriting the whole prompt.
-BLOCKS = [
-    "You are a staff TypeScript engineer. Build {APP} in one pass, "
-    "production quality, no placeholders, no TODOs.",
-    "Strict mode on: no `any`, no `as` casts, no `// @ts-ignore`. "
-    "Every function, prop and return value explicitly typed; unknown "
-    "input validated at the boundary.",
-    "Errors are values: use Result types, handle every failure path, "
-    "never swallow an exception with an empty catch.",
-    "Keep it small: src/ split by concern, one job per module, no file "
-    "over 200 lines, no dead code.",
+# The formula is built from labelled parts so each concern — role,
+# typing, errors, scope, proof — can be tuned without touching the rest.
+PARTS = [
+    "You are a senior TypeScript engineer. Build {APP} in one pass: "
+    "production quality, zero placeholders, zero TODOs, zero dead code.",
+    "Strict mode everywhere: no `any`, no `as` casts, no `// @ts-ignore`, "
+    "no `!` — every value typed at its boundary, every unknown input "
+    "validated before it is used.",
+    "Model errors as data with Result types; handle every failure path "
+    "and never swallow an exception with an empty catch.",
     "Before coding, state the data model, the edge cases, and the three "
-    "things you will NOT build.",
-    "Then prove it: run `npm run typecheck`, `npm run lint`, "
-    "`npm run test`, `npm run build`. Fix each failure at its root "
-    "cause; loosening a check to pass is forbidden.",
-    "Hand back the working app, one test per happy path and edge case, "
-    "and a SHIP REPORT naming every command run, its output, and every "
-    "remaining limitation. Ambiguous brief? Choose the safest reading "
-    "and say so. Nothing ships until all four gates are green.",
+    "features you will NOT build.",
+    "Then prove it: `npm run typecheck`, `npm run lint`, `npm run test`, "
+    "`npm run build` must all pass. Fix each failure at its root cause; "
+    "loosening a check to pass is forbidden.",
+    "Deliver the working app, one test per happy path and edge case, plus "
+    "a SHIP REPORT listing every command run, its output, and every "
+    "remaining limitation. Ambiguous brief? Pick the safest reading and "
+    "say so. Nothing ships until all four gates are green.",
 ]
 
 
 def build_formula() -> str:
-    """Join the labelled blocks into the single formula text."""
-    return " ".join(block.strip() for block in BLOCKS)
+    """Join the labelled parts into the single formula text."""
+    return " ".join(part.strip() for part in PARTS)
 
 
 def write_entry(text: str, out_dir: str) -> str:

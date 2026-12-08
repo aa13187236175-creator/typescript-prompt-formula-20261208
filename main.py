@@ -27,8 +27,9 @@ PARTS = [
     "Before coding, state the data model, the edge cases, and the three "
     "features you will NOT build.",
     "Then prove it: `npm run typecheck`, `npm run lint`, `npm run test`, "
-    "`npm run build` must all pass. Fix each failure at its root cause; "
-    "loosening a check to pass is forbidden.",
+    "`npm run build` must all pass. Fix each failure at its root cause, "
+    "re-run the failing check to show it green, and never loosen a check "
+    "to make it pass.",
     "Deliver the working app, one test per happy path and edge case, plus "
     "a SHIP REPORT listing every command run, its output, and every "
     "remaining limitation. Ambiguous brief? Pick the safest reading and "
